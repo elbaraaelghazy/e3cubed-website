@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Algae education</title>
-<meta name="claude:search" content="Educational page about microalgae from ECUBED, in English and Arabic: a labelled chlorella cell, how algae grow, two species, open ponds and closed systems, uses and common questions. Dark green with full-width blue, black and amber sections.">
+<meta name="claude:search" content="Educational page about microalgae from ECUBED, in English and Arabic: a labelled chlorella cell, how algae grow, two species, open ponds and closed systems, uses and common questions. Black page with rising algae cells and blue and amber titles.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="What microalgae are, how they grow and what they are used for, explained simply by ECUBED.">
 <link rel="canonical" href="https://e3cubed.com/learn.html"><meta property="og:title" content="Algae education | ECUBED"><meta property="og:image" content="https://e3cubed.com/img/pond.jpg">
@@ -59,9 +59,16 @@ h3{font-size:24px;font-weight:500}li p{color:var(--mist);margin-top:8px}
 footer{padding-block:34px;color:var(--mist)}footer a{color:#fff}footer p{font-size:15.5px;max-width:none;margin-bottom:18px}
 @media(max-width:860px){.top .w,.nums,.duo{grid-template-columns:minmax(0,1fr)}.flow,.uses{grid-template-columns:repeat(2,minmax(0,1fr))}header .w{flex-wrap:wrap}nav{order:3;width:100%;overflow-x:auto;white-space:nowrap}nav a{flex:none}}
 @media(max-width:480px){.top text{font-size:31px}.flow,.uses{grid-template-columns:minmax(0,1fr)}}
+:root{--night:#000}
+body{background:#000}#cells{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:0;opacity:.6}
+main,footer{position:relative;z-index:1}header{background:#000}
+.top,.types,.sys,.qa,.nums div{background:none!important}
+.nums div{color:#fff!important}.nums p{color:var(--mist)}.nums div:nth-child(1) h2{color:var(--sky)}.nums div:nth-child(3) h2{color:var(--amber)}
+footer{border-top:1px solid #ffffff2e}.nums{max-width:1200px;margin-inline:auto}.nums div{padding-inline:20px}.types .duo p,.sys .duo p{color:var(--mist)}.sys .duo>div{border-color:var(--sky)}
 </style>
 </head>
 <body>
+<canvas id="cells" aria-hidden="true"></canvas>
 <header><div class="w"><a class="brand" href="index.html"><img src="img/logo.svg" alt="">ECUBED</a>
 <nav aria-label="Main"><a href="index.html" data-t="n0">Home</a><a href="#grow" data-t="n1">How it grows</a><a href="#types" data-t="n2">Types</a><a href="#uses" data-t="n3">Uses</a><a href="#questions" data-t="n4">Questions</a></nav><button class="lang" id="lang" type="button">العربية</button></div></header>
 <main>
@@ -88,6 +95,28 @@ const els=[...document.querySelectorAll('[data-t]')],EN={},b=document.getElement
 const show=()=>{const h=document.documentElement;h.lang=ar?'ar':'en';h.dir=ar?'rtl':'ltr';els.forEach(e=>e.textContent=(ar?AR:EN)[e.dataset.t]);b.textContent=ar?'English':'العربية';b.lang=ar?'en':'ar'};
 try{ar=localStorage.getItem('ecubed.lang')==='ar'}catch(e){}
 show();b.onclick=()=>{ar=!ar;try{localStorage.setItem('ecubed.lang',ar?'ar':'en')}catch(e){}show()};
+}
+{
+// Algae background: every movement below repeats exactly after LOOP seconds, so there is no visible start or end.
+const c=document.getElementById('cells'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LOOP=48,TAU=Math.PI*2,TILE=64,atlas=new Image();let W=0,H=0,D=1,A=[],P=[],run=false,seed=11,rays;
+const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},int=(a,b)=>Math.round(a+rnd()*(b-a));
+// size in px on screen (1.5 to 3 mm is about 6 to 11 px); f = focus row in the atlas, 0 is sharp
+const LAYERS=[{n:.40,s:[4,6.5],f:2,v:[55,80],a:.42},{n:.24,s:[5.5,8],f:1,v:[80,115],a:.7},{n:.28,s:[6.5,11.5],f:0,v:[115,170],a:1},{n:.08,s:[15,24],f:3,v:[190,250],a:.42}];
+const make=()=>{seed=11;A=[];P=[];const n=Math.min(460,Math.round(W*H/3300));
+for(const l of LAYERS)for(let i=0;i<n*l.n;i++){let u=rnd();if(Math.abs(u-.5)<.24&&rnd()<.6)u=rnd();const s=l.s[0]+rnd()*(l.s[1]-l.s[0]),L=H+80,v=l.v[0]+rnd()*(l.v[1]-l.v[0]);
+A.push({u,s,f:l.f,a:l.a*(.75+.25*rnd()),k:int(0,15),n:Math.max(1,Math.round(LOOP*v/L)),p:rnd(),m:int(2,5),q:rnd()*TAU,w:5+rnd()*15,m2:int(9,16),q2:rnd()*TAU,b:int(38,70),q3:rnd()*TAU,r:rnd()*TAU,dr:(rnd()-.5)*1.4})}
+for(let i=0;i<n*.7;i++)P.push({u:rnd(),p:rnd(),n:int(2,5),q:rnd()*TAU,m:int(2,6),s:.5+rnd()*.8,a:.1+rnd()*.25})};
+const light=()=>{rays=document.createElement('canvas');rays.width=320;rays.height=200;const q=rays.getContext('2d');q.filter='blur(9px)';for(const[a,w,o]of[[40,26,.16],[95,12,.12],[150,40,.13],[225,18,.15],[275,30,.09]]){const g=q.createLinearGradient(0,0,0,190);g.addColorStop(0,`rgba(190,255,240,${o})`);g.addColorStop(1,'rgba(120,230,215,0)');q.fillStyle=g;q.beginPath();q.moveTo(a,-20);q.lineTo(a+w,-20);q.lineTo(a+w*2.4-60,210);q.lineTo(a-70,210);q.fill()}};
+const draw=t=>{const w=t/LOOP*TAU,L=H+80;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';
+x.globalAlpha=.22+.08*Math.sin(w*3);x.drawImage(rays,Math.sin(w*2)*c.width*.03-c.width*.05,0,c.width*1.1,c.height);
+x.fillStyle='#c9fff0';for(const p of P){const y=(1-(p.p+p.n*t/LOOP)%1)*L-40;x.globalAlpha=p.a;x.beginPath();x.arc((p.u*W+Math.sin(w*p.m+p.q)*14)*D,y*D,p.s*D,0,TAU);x.fill()}
+for(const p of A){const y=(1-(p.p+p.n*t/LOOP)%1)*L-40+Math.sin(w*p.m2+p.q2)*7+Math.sin(w*p.b+p.q3)*.7,X=p.u*W+Math.sin(w*p.m+p.q)*p.w+Math.sin(w*p.m2+p.q)*3+Math.cos(w*p.b+p.q2)*.8,r=p.r+Math.sin(w*p.m+p.q3)*p.dr,z=p.s*1.52*(1+.05*Math.sin(w*p.m2+p.q3))*D,C=Math.cos(r)*z/TILE,S=Math.sin(r)*z/TILE;
+x.globalAlpha=p.a;x.setTransform(C,S,-S,C,X*D,y*D);x.drawImage(atlas,p.k*TILE,p.f*TILE,TILE,TILE,-TILE/2,-TILE/2,TILE,TILE)}};
+const size=()=>{const w=c.clientWidth,h=c.clientHeight;if(w===W&&Math.abs(h-H)<120&&A.length)return;W=w;H=h;D=Math.min(devicePixelRatio||1,2,2800/W);c.width=W*D;c.height=H*D;make();draw(performance.now()/1000%LOOP)};
+const tick=()=>{if(!run)return;draw(performance.now()/1000%LOOP);requestAnimationFrame(tick)};
+atlas.onload=()=>{light();size();addEventListener('resize',size);if(!still)new IntersectionObserver(e=>{const r=e[e.length-1].isIntersecting;if(r&&!run){run=true;tick()}else run=r}).observe(c)};
+atlas.src='img/cells.webp';
 }
 </script>
 </body>
