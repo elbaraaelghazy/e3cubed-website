@@ -119,6 +119,18 @@ main,footer{position:relative;z-index:1}
 .contact form{box-shadow:none}.btn.t{background:var(--teal)}footer{border-top:1px solid #ffffff2e}
 @media(min-width:861px){.about>img{-webkit-mask:linear-gradient(90deg,#0000 14%,#000 62%);mask:linear-gradient(90deg,#0000 14%,#000 62%)}.about::after{background:linear-gradient(0deg,#000,#00000000 16%,#00000000 84%,#000)}[dir=rtl] .about>img{-webkit-mask:linear-gradient(270deg,#0000 14%,#000 62%);mask:linear-gradient(270deg,#0000 14%,#000 62%)}}
 @media(max-width:860px){.about>img{-webkit-mask:linear-gradient(#000 55%,#0000);mask:linear-gradient(#000 55%,#0000)}.about::after{display:none}}
+/*layout*/
+section{padding-block:clamp(48px,6.4vw,88px)}.lead{margin-top:16px}
+.two,.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,80px)}.chl{gap:clamp(32px,6vw,80px);padding-block:clamp(48px,6.4vw,88px)}
+.stack{max-width:1200px;margin-inline:auto;padding:clamp(48px,6.4vw,88px) 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}.stack>div{display:block;padding:26px 0 0;border-top:1px solid #ffffff33}.stack .w{padding:0}.stack h2{font-size:clamp(28px,2.9vw,40px);line-height:1.2}[dir=rtl] .stack h2{line-height:1.35}.stack p{font-size:18px;margin-top:12px}
+.how .two{align-items:stretch}.steps{display:grid;grid-auto-rows:1fr}.steps li{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.g{row-gap:0}.g>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:start;align-items:start}.g p{margin:14px 0 24px}
+.people{margin-top:40px;gap:24px}
+@media(max-width:860px){.two,.chl,.g,.stack{grid-template-columns:minmax(0,1fr)}.stack{gap:28px}.g>div+div{margin-top:44px}.pet{display:block;max-width:300px;margin-inline:auto}.chl>img{aspect-ratio:1.5;min-height:0}.steps li{padding:20px 0}
+.people{flex-wrap:nowrap;justify-content:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:28px -20px 0;padding-inline:20px;scroll-padding-inline:20px}.people::-webkit-scrollbar{display:none}.people>li{flex:none;width:min(80vw,340px);height:470px;scroll-snap-align:start}
+footer ul{gap:4px 14px;font-size:15px}}
+@media(max-width:560px){.chl>img{aspect-ratio:1.15}.w,.stack,.chl{padding-inline:16px}.about .w{padding-inline:16px}.people{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}}
+/*layout end*/
 </style>
 </head>
 <body>
