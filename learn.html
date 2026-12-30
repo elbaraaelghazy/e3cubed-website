@@ -52,7 +52,7 @@ details{margin-top:28px;border-top:1px solid #ffffff3d;max-width:68ch}summary{cu
 .joy{opacity:0}.happy .joy{opacity:1}.happy .eyes{opacity:0}
 .say{background:#fff;color:var(--ink);border-radius:20px;padding:16px 20px;font-size:17px;line-height:1.5;text-align:start}.say b{display:block;font-size:21px;font-weight:600;line-height:1.25;margin-bottom:5px}.say small{display:block;margin-top:8px;font-size:15px;color:#3d5a53}
 @media(min-width:861px){.say{position:absolute;width:250px;top:var(--y,46%);transform:translateY(-50%)}.say.r{left:calc(100% + 34px)}.say.l{right:calc(100% + 34px)}.say.pop{animation:pop .25s ease-out}}
-@keyframes pop{from{opacity:0;scale:.92}}
+@keyframes pop{from{opacity:0;scale:.7}}
 @media(min-width:861px) and (max-width:1090px){.say{width:222px;padding:14px 16px;font-size:16px}}
 @media(max-width:860px){.cell{--z:min(84vw,50svh,420px);min-width:270px;display:flex;flex-direction:column;align-items:center}.say{width:min(88vw,420px);flex:none;margin-top:10px;min-height:128px}.part.on .tag{display:block}.part.on path{display:none}}
 
@@ -96,8 +96,9 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;bac
 
 .day{background:var(--amber);color:var(--ink)}.day .lead{color:#3a2c02}.day :focus-visible{outline-color:var(--ink)}
 .items{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
-.items button{border:0;border-radius:24px;background:#ffd569;color:var(--ink);min-height:200px;padding:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:600;line-height:1.35}.items button:hover{background:#ffdf8b}.items svg{width:78px;height:78px}
-.items button.on{background:var(--ink);color:#fff}.items .f{font-weight:400;font-size:16px;line-height:1.45}
+.items button{border:0;border-radius:24px;background:#F4FAF5;color:#0d241c;min-height:262px;padding:18px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:600;line-height:1.35}.items button:hover{background:#fff}.items button.on{cursor:default;box-shadow:inset 0 0 0 4px #2E5A44}
+.pc{position:relative;display:block;width:150px;transition:width .3s}.pc>svg{width:100%;height:auto}.on .pc{width:118px;margin-inline-end:34px}.lens{position:absolute;width:66px;height:66px;bottom:-6px;inset-inline-end:-40px;border-radius:50%;background:#fff;border:3px solid #2E5A44;padding:7px}.lens svg{width:100%;height:100%}.new .lens{animation:pop .45s cubic-bezier(.3,1.6,.6,1)}
+.items .f{font-weight:400;font-size:16px;line-height:1.45}
 .count{font-size:20px;font-weight:600;margin-top:22px;min-height:62px}
 
 .tf{text-align:center}.tf .q{margin:34px auto 0;max-width:760px;min-height:330px;border-radius:30px;background:var(--panel);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;align-items:center;justify-content:center}.tf .q p{margin-inline:auto}.tf .row{justify-content:center}.tf .q h3{font-size:clamp(24px,3vw,34px)}.tf .ex{margin-top:16px;color:var(--mist)}.tf small{font-size:16px;color:var(--mist);margin-bottom:14px}
@@ -124,9 +125,9 @@ footer{border-top:1px solid #ffffff2e;padding-block:30px 100px;color:var(--mist)
 .corner{position:fixed;z-index:15;bottom:18px;inset-inline-end:18px;width:60px;height:60px;border-radius:50%;background:#1fae57;color:#fff;display:grid;place-items:center;border:2px solid #fff}.corner .wa{width:32px;height:32px}
 dialog{color-scheme:dark;border:0;border-radius:28px;background:#0d2a24;color:#fff;width:min(440px,100% - 32px);padding:28px;text-align:center}dialog::backdrop{background:#000b}dialog img{height:210px;width:auto;margin:0 auto 16px}dialog .round{width:190px;height:190px}dialog p{margin-inline:auto}dialog .row{justify-content:center}
 .x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:24px;line-height:1;cursor:pointer}
-@media(max-width:860px){.half .w,.see .w,.real .w,.guess .stage{grid-template-columns:minmax(0,1fr)}.pic{min-height:320px}.pic svg{width:min(290px,84%)}.ctl{grid-template-columns:minmax(0,1fr)}.items{grid-template-columns:repeat(2,1fr)}.items button{min-height:180px;padding:14px 10px}.shelf{grid-template-columns:repeat(4,1fr)}.eye{width:min(100%,440px);margin-inline:auto}.eye{order:-1}.real .bag{width:240px}}
+@media(max-width:860px){.half .w,.see .w,.real .w,.guess .stage{grid-template-columns:minmax(0,1fr)}.pic{min-height:320px}.pic svg{width:min(290px,84%)}.ctl{grid-template-columns:minmax(0,1fr)}.items{grid-template-columns:repeat(2,1fr)}.items button{min-height:236px;padding:14px 10px}.pc{width:118px}.on .pc{width:92px}.lens{width:58px;height:58px}.shelf{grid-template-columns:repeat(4,1fr)}.eye{width:min(100%,440px);margin-inline:auto}.eye{order:-1}.real .bag{width:240px}}
 @media(max-width:560px){.key{grid-template-columns:repeat(2,1fr)}.key svg{width:44px;height:44px;margin-bottom:4px}.win{grid-template-columns:minmax(0,1fr)}.win img{display:none}.game{height:min(620px,82svh)}.hud{padding:10px;font-size:16px}.hud span{padding:3px 11px}.badge{align-items:flex-start;gap:18px}.badge>svg{width:76px}.chip b{display:none}header .w{gap:10px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bob,.halo,.eyes,.say{animation:none!important}.fly{animation:none;top:auto;bottom:var(--b,20vh)}.strip button{animation:none;position:static;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bob,.halo,.eyes,.say,.lens{animation:none!important}.fly{animation:none;top:auto;bottom:var(--b,20vh)}.strip button{animation:none;position:static;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -188,7 +189,7 @@ dialog{color-scheme:dark;border:0;border-radius:28px;background:#0d2a24;color:#f
 <canvas id="conf" aria-hidden="true" hidden></canvas>
 <dialog id="dlg"><button class="x" type="button" id="dx">×</button><div id="dc"></div></dialog>
 <script>
-const algaSVG=(()=>{
+const {algaSVG,itemSVG}=(()=>{
 // ECUBED cell illustration kit. cellSVG({cell:'chlamy'|'chlorella', dir:'A'|'B'|'C', lod:'full'|'tile', ground:'light'|'dark'}) -> SVG string, 512x512 viewBox
 const BASE={cyto:'#E8F5E9',wall:'#2E5A44',hi:'#A5D6A7',chl:'#2E7D32',thy:'#66BB6A',pyr:'#F9FBE7',nuc:'#5C6BC0',nul:'#283593',eye:'#E65100'};
 const f1=n=>Math.round(n*10)/10,pt=p=>f1(p[0])+' '+f1(p[1]),line=(a,z)=>'M'+a.map(pt).join('L')+(z?'Z':'');
@@ -254,6 +255,7 @@ function cellSVG({cell='chlamy',dir='B',lod='full',ground='light',size=512,label
  p(line(body,1),st(C.wall,2.5))}if(dark)p(line(inset(body,T?-10:-5),1),st(C.hi,1.25));
  const body_=S.fl?`<g transform="translate(256 ${T?290:300}) rotate(14) scale(${T?1:.92}) translate(-256 ${T?-300:-300})">${e.slice(1).join('')}</g>`:`<g transform="rotate(-24 256 256)">${e.slice(1).join('')}</g>`;
  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="${size}" height="${size}" role="img" aria-hidden="true">${e[0]}${body_}${labels}</svg>`}
+
 // The rest of the guessing-game algae in direction B. algaSVG(name, tile) -> SVG string. u = drawing units per screen pixel
 const W='#2E5A44',HI='#A5D6A7';
 const wrap=s=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">${s}</svg>`;
@@ -304,7 +306,51 @@ const OTHER={
   return s}};
 const algaSVG=(k,T)=>CELLS[k]?cellSVG({cell:k,dir:'B',lod:T?'tile':'full'}).replace(/ width="512" height="512"/,''):wrap(OTHER[k](T,T?7.5:1.55));
 
-return algaSVG})();
+// "Algae in your day" objects, same rules as the cells: ink outline, inner highlight, flat shade on the right, layered translucency.
+// itemSVG(name) -> SVG string on a 512 grid, drawn for about 150px on screen (K = units in one pixel)
+const K=3.4,INK='#2E5A44',ol=(d,w=2.5,x='')=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${f1(w*K)}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`,fl=(d,c,o=1)=>`<path d="${d}" fill="${c}" ${o<1?`fill-opacity="${o}"`:''}/>`,hl=(d,c='#fff',w=2,o=.85)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${f1(w*K)}" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="${o}"/>`;
+const clip=(id,d,s)=>`<clipPath id="it-${id}"><path d="${d}"/></clipPath><g clip-path="url(#it-${id})">${s}</g>`,oval=(x,y,a,b)=>`M${x-a} ${y}A${a} ${b} 0 1 1 ${x+a} ${y}A${a} ${b} 0 1 1 ${x-a} ${y}Z`;
+const ITEMS={
+ toothpaste(){const b='M96 168L330 190Q356 194 356 220V292Q356 318 330 322L96 344Z',gel='M128 202L318 216Q332 218 332 232V280Q332 294 318 296L128 310Z';
+  return`<g transform="rotate(-24 256 256)">${fl('M400 236C424 206 446 226 452 250C460 284 486 280 498 262L498 296C478 320 440 316 430 282C424 262 414 262 400 276Z','#5BC0EB')}${hl('M412 240Q430 224 438 254Q446 292 474 296','#fff',2)}${ol('M400 236C424 206 446 226 452 250C460 284 486 280 498 262L498 296C478 320 440 316 430 282C424 262 414 262 400 276Z',1.75)}
+  ${fl(b,'#E8F5E9')}${clip('tp',gel,fl('M100 190H350V232H100Z','#5BC0EB')+fl('M100 232H350V280H100Z','#fff')+fl('M100 280H350V330H100Z','#5BC0EB')+hl('M100 232H350M100 280H350',INK,1,.5))}${fl('M96 256L356 256V292Q356 318 330 322L96 344Z',INK,.14)}${hl('M112 184L326 204','#fff',2.5)}${ol(gel,1,'stroke-opacity=".6"')}${ol(b)}
+  ${fl('M58 160H98V352H58Z','#A5D6A7')}${ol('M58 160H98V352H58Z',2.25)}${ol('M72 176V336M85 176V336',1)}${fl('M356 216H378V296H356Z','#A5D6A7')}${fl('M378 226H404V286H378Z','#F9FBE7')}${ol('M356 216H378V296H356ZM378 226H404V286H378Z',2)}</g>`},
+ milk(){const g='M118 100H394L356 470Q354 486 338 486H174Q158 486 156 470Z',m='M146 186L366 186L338 454Q337 462 328 462H184Q175 462 174 454Z';
+  return`${fl(g,'#E8F5E9',.65)}${fl(m,'#A9714B',.94)}${clip('mk',m,fl('M262 160H400V480H250Z','#6E4226',.35)+hl('M170 262C214 236 262 292 344 254M174 324C222 298 270 352 336 316M182 386C222 362 268 412 330 378','#D9A77F',1.75,.9)+fl('M290 160L313 160L294 440L276 440Z','#fff',.35))}
+  ${fl(oval(256,186,110,20),'#C9936A')}${ol(oval(256,186,110,20),1.25)}${fl('M290 32L318 30L306 190L279 190Z','#FBB817')}${fl('M306 31L318 30L306 190L296 190Z',INK,.2)}${ol('M290 32L318 30L306 190M290 32L279 190',2)}${hl('M136 122L166 440','#fff',3)}${ol(oval(256,100,138,22),1.75)}${ol(g)}`},
+ sushi(){const t=[256,176,190,104];let g='';for(let r=0;r<3;r++){const n=[30,24,18][r],k=[.86,.72,.58][r];for(let i=0;i<n;i++){const a=(i+r*.5)/n*6.2832;g+=`<ellipse cx="${f1(256+Math.cos(a)*190*k)}" cy="${f1(176+Math.sin(a)*104*k)}" rx="15" ry="7.500" transform="rotate(${f1(a*57.3*1.7+r*40)} ${f1(256+Math.cos(a)*190*k)} ${f1(176+Math.sin(a)*104*k)})" fill="#fff" stroke="#9DB8A6" stroke-width="3"/>`}}
+  const s='M66 176V340C66 398 152 444 256 444S446 398 446 340V176Z';let r='';for(let i=0;i<9;i++){const x=92+i*41,y=Math.sqrt(1-((x-256)/190)**2)*104;r+=`M${x} ${f1(182+y)}V${f1(330+y*.98)}`}
+  return`${fl(s,'#1E4A3A')}${clip('su',s,fl('M256 100H460V460H256Z','#0B2A20',.45)+hl(r,'#4F8A6E',1.25,.7))}${hl('M84 236V338Q86 362 104 380','#A5D6A7',2,.8)}${ol(s)}${fl(oval(...t),'#F9FBE7')}${g}
+  ${fl(oval(256,176,92,50),'#E8F5E9')}${fl('M176 164Q196 128 246 128V180Q206 196 176 186Z','#FF8A65')}${hl('M192 176Q208 150 236 140M210 182Q222 162 242 156','#FFE0D1',1.5)}${ol('M176 164Q196 128 246 128V180Q206 196 176 186Z',1.5)}${fl('M258 128Q312 130 336 160L262 176Z','#66BB6A')}${hl('M274 142Q302 144 318 156','#E8F5E9',1.75)}${ol('M258 128Q312 130 336 160L262 176Z',1.5)}${fl('M206 198Q256 172 340 174Q330 216 262 226Q222 222 206 198Z','#D9E8A0')}${ol('M206 198Q256 172 340 174Q330 216 262 226Q222 222 206 198Z',1.5)}
+  ${ol(oval(...t),2)}`},
+ icecream(){const c='M150 268H362L262 492Q256 502 250 492Z',a='M136 236C120 128 214 92 256 110C318 84 398 140 376 236C392 260 366 286 344 268C330 300 298 298 286 272C270 304 236 300 226 272C206 298 178 292 170 268C146 284 122 260 136 236Z',b='M168 128C166 44 232 18 260 20C318 18 352 70 344 128C336 152 312 148 304 136C288 156 262 152 256 138C240 156 214 152 208 138C192 152 170 146 168 128Z';
+  return`${fl(c,'#E2A65A')}${clip('ic',c,hl('M110 300L260 500M150 260L300 470M200 250L330 440M250 250L360 400M402 300L252 500M362 260L212 470M312 250L182 440M262 250L152 400','#9A6426',1.25,.9)+fl('M262 250H400V500H256Z',INK,.18))}${ol(c)}
+  ${fl(a,'#F9E3E8')}${clip('ia',a,fl('M276 90C330 140 340 210 300 310H420V80Z','#E58FA6',.55)+hl('M164 214C176 176 200 158 222 150M160 244Q162 232 164 228','#fff',3)+hl('M196 262C214 250 226 232 228 210','#D77C95',1.25,.8))}${ol(a)}
+  ${fl(b,'#A5D6A7')}${clip('ib',b,fl('M272 10C312 50 316 110 290 160H380V10Z','#2E7D32',.35)+hl('M194 104C198 74 216 56 236 50','#fff',3)+hl('M214 132C230 124 240 112 244 96','#2E7D32',1.25,.7))}${ol(b)}`},
+ shampoo(){const b='M148 214Q148 176 186 176H326Q364 176 364 214V446Q364 486 324 486H188Q148 486 148 446Z',l='M168 262C200 248 226 274 258 262S316 250 344 262V440Q344 466 318 466H194Q168 466 168 440Z';
+  return`${fl(b,'#E8F5E9',.65)}${fl(l,'#66BB6A',.85)}${clip('sh',l,fl('M262 240H360V480H262Z','#2E7D32',.4)+hl('M168 282C200 268 226 294 258 282S316 270 344 282','#E8F5E9',1.5,.8))}${ol('M250 176V452','1.5','stroke-opacity=".55"')}${ol('M262 176V452','1.5','stroke-opacity=".55"')}
+  ${fl('M192 316H320V424H192Z','#fff',.95)}${fl('M256 330C292 346 288 392 256 410C224 392 220 346 256 330Z','#2E7D32')}${hl('M256 346V398M256 366L272 356M256 382L274 370M256 366L240 356M256 382L238 370','#A5D6A7',1.25,1)}${ol('M192 316H320V424H192Z',1.25)}
+  ${fl('M206 134H306V176H206Z','#5BC0EB')}${fl('M262 134H306V176H262Z',INK,.2)}${ol('M206 134H306V176H206Z',2)}${ol('M222 142V168M238 142V168M274 142V168M290 142V168',1)}${fl('M242 82H270V134H242Z','#F9FBE7')}${ol('M242 82H270V134H242Z',1.75)}${fl('M150 46Q150 38 160 38H300Q318 38 318 56V82H222L150 66Z','#5BC0EB')}${fl('M222 66H318V82H222Z',INK,.2)}${ol('M150 46Q150 38 160 38H300Q318 38 318 56V82H222L150 66Z',2.25)}${hl('M170 210V430','#fff',3)}${ol(b)}`},
+ paint(){const c='M92 170V414C92 452 166 482 256 482S420 452 420 414V170Z',d='M92 170C92 206 166 234 256 234S420 206 420 170V262Q420 286 402 286T384 262Q384 246 370 246T356 266V330Q356 356 338 356T320 330V282Q320 266 304 266T288 284V304Q288 324 270 324T252 304V276Q252 262 236 262T220 278Q220 296 204 296T188 278V258Q176 246 160 250V276Q160 294 144 294T128 276V240Q92 224 92 170Z';let r='';
+  return`${ol('M92 190C40 20 472 20 420 190',2.25)}${fl(c,'#E8F5E9')}${clip('pt',c,fl('M270 150H430V490H270Z',INK,.16))}${fl('M92 356C92 394 166 422 256 422S420 394 420 356V396C420 434 346 462 256 462S92 434 92 396Z','#A5D6A7')}${ol('M92 356C92 394 166 422 256 422S420 394 420 356M92 396C92 434 166 462 256 462S420 434 420 396',1.25)}${ol(c)}
+  ${fl(d,'#FF7F50')}${clip('pd',d,fl('M290 160H430V370H290Z','#B8431C',.4)+hl('M112 236V262M204 262V278M336 262V322','#FFE0D1',2))}${ol(d,2)}${fl(oval(256,170,164,62),'#F9FBE7')}${ol(oval(256,170,164,62),2.5)}${fl(oval(256,174,140,48),'#FF7F50')}${fl('M256 126A140 48 0 0 1 256 222Q316 174 256 126Z','#B8431C',.35)}${hl('M142 170Q160 144 214 138','#FFE0D1',2.5)}${ol(oval(256,174,140,48),1.25)}${fl(oval(92,192,11,11),'#F9FBE7')}${fl(oval(420,192,11,11),'#F9FBE7')}${ol(oval(92,192,11,11)+oval(420,192,11,11),1.75)}`},
+ fish(){const b='M36 262C70 184 160 142 252 152C318 158 366 194 402 238C410 248 410 276 402 286C366 330 318 366 252 372C160 382 70 340 36 262Z',t='M396 240C430 214 448 180 484 160C474 214 470 236 470 262C470 288 474 310 484 364C448 344 430 310 396 284Z',df='M150 164C168 116 214 92 262 92C308 94 346 126 376 176L372 206C340 172 300 154 252 152C214 150 180 154 150 164Z',af='M258 372C290 420 330 424 352 400C346 374 350 350 362 328C332 352 300 368 258 372Z',vf='M176 368C186 410 208 430 232 432C230 408 226 390 218 372Z',pf='M196 262C226 236 270 242 286 268C266 300 222 302 196 278Z';
+  let s='';for(let c=0;c<8;c++)for(let q=-4;q<=4;q++){const x=196+c*27,y=262+q*25+(c%2?12:0);s+=`M${x} ${y-12}Q${x+17} ${y} ${x} ${y+12}`}
+  const rays=(a)=>hl(a,INK,1,.55);
+  return`${fl(t,'#66BB6A')}${rays('M414 246L466 188M416 254L462 224M418 262H460M416 270L462 300M414 278L466 336')}${ol(t,2.25)}${fl(df,'#66BB6A')}${rays('M176 154L190 114M204 150L216 100M234 150L244 94M264 150L274 94M294 156L304 102M322 168L332 122M348 184L358 150')}${ol(df,2)}${fl(af,'#66BB6A')}${rays('M284 368L306 410M308 360L328 408M332 348L346 392')}${ol(af,2)}${fl(vf,'#66BB6A')}${rays('M190 372L206 412M204 372L222 424')}${ol(vf,2)}
+  ${fl(b,'#D7ECE4')}${clip('fs',b,fl('M30 282C140 320 300 322 420 262V390H30Z','#5E9C8C',.35)+fl('M30 262C90 170 300 130 420 250L420 130H30Z','#2E7D6B',.38)+hl(s,INK,1,.5)+hl('M170 246C250 226 340 238 400 258',INK,1.25,.7))}${fl('M36 262C62 200 120 164 168 154C198 200 198 322 168 368C120 352 62 320 36 262Z','#EAF5F0',.8)}${ol('M168 154C198 200 198 322 168 368',2)}${ol('M150 184C172 222 172 300 150 338',1.25,'stroke-opacity=".6"')}
+  ${fl(pf,'#A5D6A7',.92)}${rays('M212 262L270 254M212 270L276 270M212 276L262 286')}${ol(pf,1.75)}${hl('M86 206Q120 180 154 172','#fff',2.5)}${fl(oval(106,234,17,17),'#F9FBE7')}${ol(oval(106,234,17,17),1.5)}${fl(oval(106,234,8,8),'#06231F')}${ol('M42 270L76 266',1.75)}${ol(b)}`},
+ tomato(){const w='M46 236C40 150 108 108 184 120C262 104 330 152 326 236C324 324 262 372 186 370C108 372 50 322 46 236Z',L=[];let h='',sd='';for(let i=0;i<5;i++){const a=i/5*6.2832-1.57,p=(r,d)=>[340+Math.cos(a+d)*r,340+Math.sin(a+d)*r],q=p(98,0);h+=`M${pt(p(36,0))}C${pt(p(58,-.62))} ${pt(p(104,-.62))} ${pt(p(116,-.34))}Q${pt(p(124,0))} ${pt(p(116,.34))}C${pt(p(104,.62))} ${pt(p(58,.62))} ${pt(p(36,0))}Z`;for(const[r,d]of[[66,-.2],[66,.2],[90,-.32],[92,.02],[90,.32]]){const[x,y]=p(r,d);sd+=`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="10" ry="6" transform="rotate(${f1((a+d)*57.3)} ${f1(x)} ${f1(y)})" fill="#FFF3C4" stroke="#A8571C" stroke-width="3"/>`}}
+  const lf='M184 128C150 96 116 100 92 116C116 124 124 138 128 158C148 144 166 140 180 146C184 170 194 188 212 200C214 176 214 160 222 146C246 144 266 150 286 166C284 142 274 128 256 120C268 108 284 104 300 104C270 84 228 88 202 116Z';
+  return`${fl(w,'#E2523A')}${clip('tm',w,fl('M210 110C262 180 262 300 200 380H340V110Z','#8E2417',.35)+hl('M82 256C76 206 94 172 122 156','#FFD3C7',3)+hl('M186 130C160 200 164 300 188 366','#8E2417',1.25,.5))}${ol(w)}${ol('M190 116C188 92 196 74 214 58',4)}${fl(lf,'#2E7D32')}${hl('M190 128L112 114M194 130L210 184M204 126L276 154M206 120L284 102','#66BB6A',1.25,1)}${ol(lf,1.75)}
+  ${fl(oval(340,340,148,148),'#E2523A')}${fl(oval(340,340,132,132),'#FFB59E')}${fl(h,'#F08A3C',.85)}${sd}${ol(h,1.25)}${hl('M340 340m-140 0a140 140 0 0 1 70 -121','#FFD3C7',2)}${ol(oval(340,340,148,148))}`}};
+const itemSVG=k=>wrap(ITEMS[k]());
+// Irish moss (Chondrus), a source of carrageenan: flat fronds that keep forking in two
+OTHER.chondrus=(T,u)=>{const E='#4A1230',B=[[],[],[],[],[]],go=(x,y,a,l,w,n)=>{const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;B[n].push([x,y,X,Y,w]);if(n<(T?3:4))for(const d of[-1,1])go(X,Y,a+d*(.47-.03*n),l*.76,w*.93,n+1)};go(256,470,-1.5708,T?150:122,T?66:46,0);let s='',f='',m='';for(const L of B)for(const[x,y,X,Y,w]of L){const d=`M${f1(x)} ${f1(y)}L${f1(X)} ${f1(Y)}`,g=(c,k)=>`<path d="${d}" stroke="${c}" stroke-width="${f1(k)}" stroke-linecap="round" fill="none"/>`;s+=g(E,w+(T?4:4.4)*u*.55);f+=g('#A63A62',w);m+=g('#E39AB5',(T?1.2:1.5)*u)}return s+f+(T?'':`<g opacity=".7">${m}</g>`)+P('M226 470Q256 452 286 470L296 492H216Z',`fill="${E}"`)};
+
+
+
+return{algaSVG,itemSVG}})();
 
 </script>
 <script>
@@ -460,19 +506,18 @@ let rw=0;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;sizeT(
 sizeG();paint(0);
 
 // Algae in your day
-const i3=(b)=>`<svg viewBox="0 0 80 80" aria-hidden="true">${b}</svg>`;
-const DAY=[
-['Toothpaste','معجون الأسنان','Gels from seaweed help hold it together.','مواد هلامية من الأعشاب البحرية تحافظ على قوامه.','<path fill="#5BC0EB" d="M10 26l46-8 8 34-46 8z"/><path fill="#fff" d="M18 32l30-5 3 12-30 5z"/><path fill="#06231F" d="M57 25l11-2 5 20-11 2z"/><path fill="#fff" d="M6 25l6-1 9 37-6 1z"/>'],
-['Chocolate milk','حليب بالشوكولاتة','Carrageenan from red algae can stop the chocolate from sinking.','الكاراجينان من الطحالب الحمراء يمنع ترسّب الشوكولاتة.','<path fill="#fff" d="M20 16h40l-6 56H26z"/><path fill="#7a4524" d="M22.500 32h35l-4 36H26.500z"/><path stroke="#ef5a4a" stroke-width="5" stroke-linecap="round" d="M44 50L54 6"/>'],
-['Sushi','السوشي','The dark wrap is nori, a dried red seaweed.','الغلاف الداكن هو النوري، عشب بحري أحمر مجفف.','<path fill="#10352c" d="M10 32v22c0 9 13 16 30 16s30-7 30-16V32z"/><ellipse cx="40" cy="32" rx="30" ry="16" fill="#10352c"/><ellipse cx="40" cy="31" rx="25" ry="12" fill="#fff"/><ellipse cx="36" cy="31" rx="9" ry="5" fill="#ff7f50"/><ellipse cx="48" cy="31" rx="6" ry="4" fill="#5fae3a"/>'],
-['Ice cream','الآيس كريم','Alginate from brown seaweed can keep it smooth.','الألجينات من الأعشاب البنية يحافظ على نعومته.','<path fill="#b9762a" d="M22 40h36L40 78z"/><circle cx="29" cy="30" r="15" fill="#fff"/><circle cx="51" cy="30" r="15" fill="#ff9fb6"/><circle cx="40" cy="17" r="14" fill="#8fd6b0"/>'],
-['Shampoo','الشامبو','Carrageenan can make it thick and silky.','الكاراجينان يعطيه قوامًا كثيفًا وناعمًا.','<rect x="22" y="28" width="36" height="46" rx="9" fill="#2B9A4B"/><rect x="32" y="16" width="16" height="13" fill="#06231F"/><path fill="#06231F" d="M28 8h28v8H28z"/><rect x="29" y="42" width="22" height="18" rx="3" fill="#fff"/>'],
-['Paint','الدهان','Alginate from brown seaweed is used in some paints.','يُستخدم الألجينات من الأعشاب البنية في بعض الدهانات.','<path fill="none" stroke="#06231F" stroke-width="4" d="M16 34C16 2 64 2 64 34"/><path fill="#e9f3f1" d="M14 32h52v38H14z"/><path fill="#ef5a4a" d="M14 32h52v10c-6 0-5 14-11 14s-4-12-10-12-4 20-10 20-4-20-10-20-5 8-11 8z"/>'],
-['Farmed fish','أسماك المزارع','Dried chlorella adds protein to fish and shrimp feed.','الكلوريلا المجففة تضيف البروتين إلى علف الأسماك والجمبري.','<path fill="#0f7f8f" d="M6 40c14-24 40-24 54-3l14-13v32L60 43C46 64 20 62 6 40z"/><circle cx="22" cy="36" r="4" fill="#fff"/><path fill="none" stroke="#5BC0EB" stroke-width="4" d="M34 28c6 8 6 16 0 24"/>'],
-['Vegetables','الخضروات','Algae extracts are used to support crops as they grow.','تُستخدم مستخلصات الطحالب لدعم نمو المحاصيل.','<circle cx="40" cy="48" r="26" fill="#e23d2e"/><path fill="#2B9A4B" d="M40 26c-10-10-20-4-20-4 6 2 9 6 11 10 4-3 14-3 18 0 2-4 5-8 11-10 0 0-10-6-20 4V10h-5z"/><ellipse cx="30" cy="42" rx="5" ry="8" fill="#ff8d7d"/>']];
-const op=new Set;
-const day=()=>{$('items').innerHTML=DAY.map((d,i)=>{const o=op.has(i);return`<button type="button" data-i="${i}" class="${o?'on':''}" aria-pressed="${o}">${o?'':i3(d[4])}<span>${T(d[0],d[1])}</span>${o?`<span class="f">${T(d[2],d[3])}</span>`:''}</button>`}).join('');$('cnt').textContent=op.size===8?T('It was all of them! Algae can be behind every item here, though not in every brand.','كلها! قد تكون الطحالب وراء كل شيء هنا، وإن لم تكن في كل المنتجات.'):op.size?T(`${op.size} found. Is that all?`,`وجدت ${op.size}. هل هذا كل شيء؟`):''};redraw.push(day);
-$('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;op.add(i);if(op.size===8)finish('day');day();$('items').children[i].focus({preventScroll:true})};
+// name, sentence, item drawing, algae behind it (both drawings come from cellkit.js)
+const DAY=[["Toothpaste", "معجون الأسنان", "Gels from seaweed help hold it together.", "مواد هلامية من الأعشاب البحرية تحافظ على قوامه.", "toothpaste", "chondrus"],
+["Chocolate milk", "حليب بالشوكولاتة", "Carrageenan from red algae can stop the chocolate from sinking.", "الكاراجينان من الطحالب الحمراء يمنع ترسّب الشوكولاتة.", "milk", "chondrus"],
+["Sushi", "السوشي", "The dark wrap is nori, a dried red seaweed.", "الغلاف الداكن هو النوري، عشب بحري أحمر مجفف.", "sushi", "nori"],
+["Ice cream", "الآيس كريم", "Alginate from brown seaweed can keep it smooth.", "الألجينات من الأعشاب البنية يحافظ على نعومته.", "icecream", "kelp"],
+["Shampoo", "الشامبو", "Carrageenan can make it thick and silky.", "الكاراجينان يعطيه قوامًا كثيفًا وناعمًا.", "shampoo", "chondrus"],
+["Paint", "الدهان", "Alginate from brown seaweed is used in some paints.", "يُستخدم الألجينات من الأعشاب البنية في بعض الدهانات.", "paint", "kelp"],
+["Farmed fish", "أسماك المزارع", "Dried chlorella adds protein to fish and shrimp feed.", "الكلوريلا المجففة تضيف البروتين إلى علف الأسماك والجمبري.", "fish", "chlorella"],
+["Vegetables", "الخضروات", "Algae extracts are used to support crops as they grow.", "تُستخدم مستخلصات الطحالب لدعم نمو المحاصيل.", "tomato", "kelp"]];
+const op=new Set;let fresh=-1;
+const day=()=>{$('items').innerHTML=DAY.map((d,i)=>{const o=op.has(i);return`<button type="button" data-i="${i}" class="${o?'on':''}" aria-pressed="${o}"><span class="pc${i===fresh?' new':''}">${itemSVG(d[4])}${o?`<span class="lens">${algaSVG(d[5],1)}</span>`:''}</span><span>${T(d[0],d[1])}</span>${o?`<span class="f">${T(d[2],d[3])}</span>`:''}</button>`}).join('');$('cnt').textContent=op.size===8?T('It was all of them! Algae can be behind every item here, though not in every brand.','كلها! قد تكون الطحالب وراء كل شيء هنا، وإن لم تكن في كل المنتجات.'):op.size?T(`${op.size} found. Is that all?`,`وجدت ${op.size}. هل هذا كل شيء؟`):''};redraw.push(day);
+$('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(op.has(i))return;op.add(i);fresh=i;if(op.size===8){finish('day');cheer($('items'))}day();fresh=-1;$('items').children[i].focus({preventScroll:true})};
 
 // True or false
 const Q=[['Seaweed is algae.','الأعشاب البحرية طحالب.',1,'Seaweeds are large algae. Some, like giant kelp, form whole underwater forests.','الأعشاب البحرية طحالب كبيرة، وبعضها مثل عشب البحر العملاق يكوّن غابات تحت الماء.'],
